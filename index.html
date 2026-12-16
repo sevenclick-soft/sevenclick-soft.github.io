@@ -3,53 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- GOOGLE-VERIFICATION: هنحط هنا سطر التحقق اللي جوجل هيدّيهولك -->
-<title>Seven Click — برنامج محاسبة وأرشفة</title>
-<meta name="description" content="Seven Click: برنامج محاسبة وأرشفة مستندات للشركات ومكاتب المحاسبة في مصر — Accounting & document archiving software.">
+<title>Seven Click — برنامج محاسبة وأرشفة للشركات ومكاتب المحاسبة</title>
+<meta name="description" content="Seven Click: برنامج محاسبة وأرشفة مستندات للشركات ومكاتب المحاسبة في مصر — قيود، مخازن، فواتير، مرتبات، حضور وانصراف، وأرشفة من الموبايل. Accounting & document archiving software.">
+<meta property="og:title" content="Seven Click — برنامج محاسبة وأرشفة">
+<meta property="og:description" content="محاسبة ومخازن وفواتير ومرتبات وأرشفة مستندات — على جهازك وشبكتك، وداتاك عندك.">
+<meta name="theme-color" content="#0b2e24">
 <link rel="stylesheet" href="style.css">
+<script>
+  // اللون الافتراضي للموقع: emerald (زمردي) / blue (الأزرق) / violet (بنفسجي ملكي) / gold (ذهبي فاخر) / night (ليلي)
+  window.SC_THEME_DEFAULT = "emerald";
+  try { document.documentElement.setAttribute("data-theme", localStorage.getItem("sc-theme") || window.SC_THEME_DEFAULT); }
+  catch (e) { document.documentElement.setAttribute("data-theme", window.SC_THEME_DEFAULT); }
+</script>
 </head>
 <body>
-<header class="top">
+
+<!-- ===================================================================
+     رقم الواتساب: اكتبه هنا بالصيغة الدولية من غير + ولا مسافات
+     مثال: 201001234567   — لو سبته فاضي، الأزرار بتودّي على الإيميل
+     =================================================================== -->
+<script>
+  // اكتب الرقم عادي زي 01012345678 (الموقع بيحوّله لواتساب واتصال لوحده) — لو سبته فاضي الكارت بيستخبى
+  window.SC_SUPPORT_TECH = "01140080066";   // الدعم الفني (التسطيب والشبكة والتفعيل)
+  window.SC_SUPPORT_ACC  = "01100903543";   // الدعم المحاسبي (طريقة الشغل والقيود والتقارير)
+  window.SC_WHATSAPP = window.SC_SUPPORT_TECH;   // زرار الواتساب العايم وأزرار «اسأل» بتروح للدعم الفني
+</script>
+
+<!-- الخلفية المتحركة (بتتملا بالسكريبت تحت) -->
+<div class="bg-anim" aria-hidden="true"></div>
+
+<header class="top sticky">
   <div class="wrap">
-    <div class="brand"><span class="logo">7</span><span>Seven Click</span></div>
-    <nav><a href="index.html">الرئيسية</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>
+    <a class="brand" href="#"><span class="logo">7</span><span>Seven Click</span></a>
+    <nav>
+      <a href="#features">المميزات</a>
+      <a href="#editions">النسخ</a>
+      <a href="#security">الأمان</a>
+      <a href="#download">تحميل</a>
+      <a href="#faq">أسئلة</a>
+      <a href="#contact" class="nav-cta">كلّمنا</a>
+      <!-- ألوان الموقع — نفس ثيمات البرنامج -->
+      <div class="theme-pick">
+        <button class="pal-btn" type="button" aria-label="ألوان الموقع" title="ألوان الموقع" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A4.5 4.5 0 0 0 21 10.8C21 6.5 17 3 12 3zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+        </button>
+        <div class="themes" role="group" aria-label="ألوان الموقع">
+          <button data-t="emerald" style="--c:#059669"><i></i>زمردي</button>
+          <button data-t="blue"    style="--c:#2563EB"><i></i>الأزرق</button>
+          <button data-t="violet"  style="--c:#7C3AED"><i></i>بنفسجي ملكي</button>
+          <button data-t="gold"    style="--c:#B7791F"><i></i>ذهبي فاخر</button>
+          <button data-t="night"   style="--c:#0F172A"><i></i>ليلي (داكن)</button>
+        </div>
+      </div>
+    </nav>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <h1>Seven Click</h1>
-    <p class="lead">برنامج محاسبة وأرشفة مستندات للشركات ومكاتب المحاسبة — بيشتغل على جهازك وشبكتك، وداتاك عندك.</p>
-    <p class="lead en" dir="ltr">Accounting and document-archiving software for companies and accounting offices. Runs on your own computer and network — your data stays with you.</p>
+<section class="hero big">
+  <div class="bg-anim hero-anim" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">برنامج مصري للمحاسبة والأرشفة</span>
+      <h1>حساباتك ومستنداتك<br>في مكان واحد — <span class="hl">بكليك</span></h1>
+      <p class="lead">قيود، مخازن، فواتير، مرتبات، حضور وانصراف، وأرشفة المستندات من الموبايل.
+        للشركات ومكاتب المحاسبة — بيشتغل على جهازك وشبكتك، و<b>داتاك عندك إنت</b>.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#download">⬇ حمّل نسخة تجريبية</a>
+        <a class="btn ghost" href="#features">شوف المميزات</a>
+      </div>
+      <p class="lead en" dir="ltr">Accounting &amp; document-archiving software for companies and accounting offices — runs on your own computer and network.</p>
+    </div>
+
+    <!-- رسمة توضيحية لشاشة البرنامج (مش صورة حقيقية) -->
+    <div class="mock" aria-hidden="true">
+      <div class="mock-side">
+        <div class="mock-logo">7</div>
+        <i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="mock-main">
+        <div class="mock-bar"><b>ميزان المراجعة</b><span></span></div>
+        <div class="mock-stats"><div><small>الإيرادات</small><b>1,250,000</b></div><div><small>المصروفات</small><b>840,300</b></div><div><small>صافي الربح</small><b class="g">409,700</b></div></div>
+        <div class="mock-rows">
+          <div><span>1101</span><span>الخزينة</span><span>95,000</span></div>
+          <div><span>1102</span><span>البنك الأهلي</span><span>412,500</span></div>
+          <div><span>1201</span><span>العملاء</span><span>230,750</span></div>
+          <div><span>2101</span><span>الموردين</span><span class="r">(118,400)</span></div>
+          <div><span>4101</span><span>المبيعات</span><span class="r">(1,250,000)</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<main class="wrap">
-  <div class="grid">
-    <div class="card"><h3>المحاسبة</h3><p>شجرة حسابات، قيود وسندات، مراكز تكلفة، ميزان مراجعة وقوائم مالية، وقفل الفترات.</p></div>
-    <div class="card"><h3>الأرشفة</h3><p>صوّر المستند من الموبايل أو السكانر، واربطه بالقيد — والبحث في صور المستندات.</p></div>
-    <div class="card"><h3>المخازن والفواتير</h3><p>أذون صرف واستلام، فواتير بيع وشراء، والفاتورة الإلكترونية.</p></div>
-    <div class="card"><h3>المرتبات والحضور</h3><p>مرتبات الموظفين وربطها بأجهزة الحضور والانصراف.</p></div>
-    <div class="card"><h3>مكاتب المحاسبة</h3><p>أكتر من عميل في نفس البرنامج، كل عميل له شجرته وحركاته، وصلاحيات لكل موظف.</p></div>
-    <div class="card"><h3>النسخ الاحتياطي</h3><p>نسخ تلقائي على الجهاز وهارد خارجي وفلاشة، وعلى جوجل درايف بتاع العميل نفسه.</p></div>
-  </div>
-
-  <section class="box">
-    <h2>جوجل درايف في Seven Click</h2>
-    <p>لو العميل اختار يربط حساب جوجل بتاعه، البرنامج بيرفع ملفات النسخة الاحتياطية بتاعته على جوجل درايف الخاص بيه — وبس.
-       البرنامج مابيشوفش ولا بيقرا أي ملفات تانية على درايف العميل، والملفات مابتعديش على أي سيرفر تبعنا.
-       التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
-    <p class="en" dir="ltr">If a customer chooses to connect their Google account, Seven Click uploads that customer's own backup files to their own Google Drive — nothing else.
-       The app cannot see or read any other files in the customer's Drive, and the files never pass through our servers.
-       Details in our <a href="privacy.html">Privacy Policy</a>.</p>
+<main>
+  <!-- ================= المميزات ================= -->
+  <section id="features" class="wrap section">
+    <h2 class="sec-title">كل اللي محتاجه في برنامج واحد</h2>
+    <p class="sec-sub">بالعربي، وسهل، ومعمول على طريقة شغل المحاسب المصري.</p>
+    <div class="grid feat">
+      <div class="card"><div class="ic">📒</div><h3>الحسابات العامة</h3><p>شجرة حسابات ومراكز تكلفة، استلام وصرف نقدية وشيكات، قيود التسويات، ميزان المراجعة، والقوائم المالية والتدفقات النقدية.</p></div>
+      <div class="card"><div class="ic">📦</div><h3>المخازن</h3><p>رصيد أول المدة، أذون استلام وصرف ومرتجع، والتحويل بين المخازن — وكل إذن بقيده أوتوماتيك.</p></div>
+      <div class="card"><div class="ic">🧾</div><h3>الفواتير</h3><p>فواتير بيع وشراء ومرتجعات، والربط مع منظومة الفاتورة الإلكترونية.</p></div>
+      <div class="card"><div class="ic">👥</div><h3>المرتبات</h3><p>كشف مرتبات بالخصومات والإضافي، مربوط بالحضور والانصراف.</p></div>
+      <div class="card"><div class="ic">⏱️</div><h3>الحضور والانصراف</h3><p>سحب البصمات من أجهزة ZK على الشبكة أو من فلاشة، وحساب الغياب والتأخير والإضافي.</p></div>
+      <div class="card"><div class="ic">📱</div><h3>أرشفة من الموبايل</h3><p>صوّر الفاتورة أو الإيصال من الموبايل واربطه بالقيد — وتلاقي أي مستند في ثواني.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>تقارير وExcel</h3><p>كشوف حسابات وتقارير بتتصدّر Excel أو PDF، وتتبعت على الواتساب أو تليجرام بزرار.</p></div>
+      <div class="card"><div class="ic">🔐</div><h3>صلاحيات لكل موظف</h3><p>كل موظف يشوف ويعمل اللي مسموح له بس، وقوالب جاهزة: محاسب، مبيعات، أمين مخزن، عرض فقط.</p></div>
+      <div class="card"><div class="ic">🖧</div><h3>شبكة وأكتر من جهاز</h3><p>جهاز رئيسي وأجهزة فرعية على نفس الشبكة، أو سيرفر سحابي — والتحديثات بتوصل لكل الأجهزة لوحدها.</p></div>
+    </div>
   </section>
 
-  <section class="box">
-    <h2>تواصل معانا</h2>
-    <p>الإيميل / Email: <a href="mailto:sevenclick2026@gmail.com">sevenclick2026@gmail.com</a></p>
+  <!-- ================= النسخ ================= -->
+  <section id="editions" class="band deco-host">
+    <div class="bg-anim sec-anim" data-set="download" aria-hidden="true"></div>
+    <div class="wrap section">
+      <h2 class="sec-title">اختار النسخة اللي تناسبك</h2>
+      <div class="grid two">
+        <div class="card edition">
+          <div class="ed-tag">للشركات</div>
+          <h3>نسخة الشركات</h3>
+          <p>لشركة واحدة بكل فروعها وأجهزتها.</p>
+          <ul class="checks">
+            <li>محاسبة كاملة ومخازن وفواتير</li>
+            <li>مرتبات وحضور وانصراف (اختياري)</li>
+            <li>أرشفة المستندات من الموبايل</li>
+            <li>أكتر من جهاز على الشبكة بصلاحيات</li>
+            <li>نسخ احتياطي تلقائي وتحديثات أوتوماتيك</li>
+          </ul>
+          <a class="btn primary wa-link" data-msg="عاوز أعرف تفاصيل نسخة الشركات من Seven Click" href="#contact">اسأل عن نسخة الشركات</a>
+        </div>
+        <div class="card edition featured">
+          <div class="ed-tag">لمكاتب المحاسبة</div>
+          <h3>نسخة مكاتب المحاسبة</h3>
+          <p>كل عملاء المكتب في برنامج واحد — وكل عميل لوحده.</p>
+          <ul class="checks">
+            <li>كل عميل له قاعدة بيانات مستقلة: شجرته وحركاته ومخزنه</li>
+            <li>تنقّل بين العملاء بزرار واحد</li>
+            <li>تحدد لكل موظف العملاء اللي يشتغل عليهم</li>
+            <li>رفع داتا العميل من Excel مرة واحدة</li>
+            <li>نسخة احتياطية لكل عميل في فولدر باسمه</li>
+          </ul>
+          <a class="btn primary wa-link" data-msg="عاوز أعرف تفاصيل نسخة مكاتب المحاسبة من Seven Click" href="#contact">اسأل عن نسخة المكاتب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= الأمان ================= -->
+  <section id="security" class="wrap section deco-host">
+    <!-- رسومات الأمان: قفل كبير في النص + قفل ومفتاح على الجنبين -->
+    <div class="sec-deco" aria-hidden="true">
+      <svg class="lock big-lock" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="shackle" d="M32 62V40a28 28 0 0 1 56 0v22"/>
+        <rect x="14" y="62" width="92" height="70" rx="12"/>
+        <circle cx="60" cy="92" r="9"/><path d="M60 101v14"/>
+      </svg>
+      <svg class="lock side-lock" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path class="shackle" d="M32 62V40a28 28 0 0 1 56 0v22"/>
+        <rect x="14" y="62" width="92" height="70" rx="12"/>
+        <circle cx="60" cy="92" r="9"/><path d="M60 101v14"/>
+      </svg>
+      <svg class="key side-key" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="26" cy="35" r="20"/><circle cx="26" cy="35" r="6"/>
+        <path d="M46 35h86M112 35v18M126 35v12M98 35v10"/>
+      </svg>
+    </div>
+    <h2 class="sec-title">داتاك في أمان</h2>
+    <p class="sec-sub">البرنامج شغال على جهازك إنت — مفيش داتا بتتبعت لسيرفرات حد.</p>
+    <div class="grid feat four">
+      <div class="card"><div class="ic">💾</div><h3>نسخ احتياطي تلقائي</h3><p>على الجهاز، وهارد خارجي، وفلاشة بتتنسخ عليها لوحدها أول ما تتركب.</p></div>
+      <div class="card"><div class="ic">☁️</div><h3>جوجل درايف بتاعك</h3><p>لو حبيت، النسخة بتترفع على جوجل درايف الخاص بيك — من جوه البرنامج ومن غير برامج زيادة.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>حماية من العبث</h3><p>أي تعديل في قاعدة البيانات من بره البرنامج بيتكشف ويتسجل: إيه اللي اتغير، وإمتى، ومن أنهي جهاز.</p></div>
+      <div class="card"><div class="ic">✅</div><h3>تحديثات موقّعة</h3><p>البرنامج مابيسطّبش غير تحديث موقّع رقمياً من الشركة — محدش يقدر يزوّر تحديث.</p></div>
+    </div>
+
+    <div class="box">
+      <h3>جوجل درايف في Seven Click</h3>
+      <p>لو العميل اختار يربط حساب جوجل بتاعه، البرنامج بيرفع ملفات النسخة الاحتياطية بتاعته على جوجل درايف الخاص بيه — وبس.
+         البرنامج مابيشوفش ولا بيقرا أي ملفات تانية على درايف العميل، والملفات مابتعديش على أي سيرفر تبعنا.
+         التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+      <p class="en" dir="ltr">If a customer chooses to connect their Google account, Seven Click uploads that customer's own backup files to their own Google Drive — nothing else.
+         The app cannot see or read any other files in the customer's Drive, and the files never pass through our servers.
+         Details in our <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= إزاي تبدأ ================= -->
+  <section class="band">
+    <div class="wrap section">
+      <h2 class="sec-title">تبدأ إزاي؟</h2>
+      <div class="steps">
+        <div><span>1</span><h3>كلّمنا</h3><p>قولنا شغلك إيه وعدد الأجهزة أو العملاء.</p></div>
+        <div><span>2</span><h3>نسطّبلك</h3><p>نسطّب البرنامج ونجهّز الشبكة وننقل داتاك القديمة.</p></div>
+        <div><span>3</span><h3>نتابع معاك</h3><p>تدريب ودعم فني، والتحديثات بتوصلك لوحدها.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= التحميل ================= -->
+  <section id="download" class="wrap section deco-host">
+    <div class="bg-anim sec-anim" data-set="download" aria-hidden="true"></div>
+    <h2 class="sec-title">حمّل النسخة التجريبية</h2>
+    <p class="sec-sub">ملف واحد صغير — بينزّل آخر إصدار من Seven Click، ولو الجهاز محتاج SQL Server بينزّله ويسطّبه لوحده.</p>
+    <div class="box download">
+      <a class="btn primary big-btn" href="https://github.com/sevenclick-soft/updates/releases/latest/download/SevenClick-WebSetup.exe">⬇ تحميل Seven Click لويندوز</a>
+      <ul class="checks">
+        <li>ويندوز 10 أو 11 (64 بت)</li>
+        <li>الجهاز لازم يكون عليه نت وقت التسطيب</li>
+        <li>شغّل الملف على <b>الجهاز الرئيسي</b> الأول، وبعدين على باقي الأجهزة واختار «جهاز فرعي»</li>
+        <li>لو ويندوز قال «Windows protected your PC»: اضغط <b>More info</b> وبعدين <b>Run anyway</b></li>
+      </ul>
+      <p class="en">بعد التسطيب كلّمنا عشان نفعّلك النسخة التجريبية.</p>
+    </div>
+  </section>
+
+  <!-- ================= أسئلة ================= -->
+  <section id="faq" class="wrap section">
+    <h2 class="sec-title">أسئلة بتتسأل كتير</h2>
+    <details><summary>البرنامج محتاج نت عشان يشتغل؟</summary><p>لأ. البرنامج شغال على جهازك وشبكتك الداخلية. النت محتاجه بس للتحديثات، أو لو حبيت ترفع النسخة الاحتياطية على جوجل درايف.</p></details>
+    <details><summary>داتا شركتي بتتحفظ فين؟</summary><p>على جهازك أو السيرفر بتاعك إنت. إحنا مش بنستلم ولا بنخزّن أي داتا من عندك.</p></details>
+    <details><summary>ينفع أكتر من موظف يشتغلوا في نفس الوقت؟</summary><p>أيوه، على أكتر من جهاز في نفس الشبكة، وكل موظف بصلاحياته.</p></details>
+    <details><summary>عندي داتا على Excel، ينفع أنقلها؟</summary><p>أيوه، شجرة الحسابات ومراكز التكلفة والقيود بتترفع من Excel، وبيظهرلك ملخص قبل التسجيل.</p></details>
+    <details><summary>لو الجهاز باظ أو اتسرق؟</summary><p>عشان كده فيه نسخ احتياطي تلقائي على هارد خارجي أو فلاشة أو جوجل درايف — وترجّع داتاك على جهاز جديد.</p></details>
+    <details><summary>البرنامج بيشتغل على ويندوز 7؟</summary><p>لأ. البرنامج محتاج ويندوز 10 أو 11 (64 بت) على كل الأجهزة — الرئيسي والفرعي. ويندوز 7 مايكروسوفت نفسها وقفت دعمه وتحديثاته الأمنية.</p></details>
+    <details><summary>بتعملوا تحديثات؟</summary><p>أيوه، والتحديث بيوصل للبرنامج لوحده ويتسطّب بضغطة، والأجهزة الفرعية بتاخده من الجهاز الرئيسي.</p></details>
+  </section>
+
+  <!-- ================= تواصل ================= -->
+  <section id="contact" class="contact">
+    <div class="wrap section center">
+      <h2 class="sec-title light">كلّمنا</h2>
+      <p class="sec-sub light">إحنا معاك من التسطيب لحد ما تقفل أول سنة مالية.</p>
+      <div class="grid two support">
+        <div class="card sup" data-num="SC_SUPPORT_TECH">
+          <div class="ic">🛠️</div>
+          <h3>الدعم الفني</h3>
+          <p>التسطيب، الشبكة والأجهزة، التفعيل، النسخ الاحتياطي، والتحديثات.</p>
+          <div class="num" dir="ltr"></div>
+          <div class="cta-row center">
+            <a class="btn wa sup-wa" data-msg="السلام عليكم، محتاج الدعم الفني لبرنامج Seven Click" href="#">💬 واتساب</a>
+            <a class="btn primary sup-call" href="#">📞 اتصال</a>
+          </div>
+        </div>
+        <div class="card sup" data-num="SC_SUPPORT_ACC">
+          <div class="ic">📒</div>
+          <h3>الدعم المحاسبي</h3>
+          <p>طريقة الشغل على البرنامج، شجرة الحسابات، القيود، التقارير والقوائم المالية.</p>
+          <div class="num" dir="ltr"></div>
+          <div class="cta-row center">
+            <a class="btn wa sup-wa" data-msg="السلام عليكم، عندي سؤال محاسبي على برنامج Seven Click" href="#">💬 واتساب</a>
+            <a class="btn primary sup-call" href="#">📞 اتصال</a>
+          </div>
+        </div>
+      </div>
+      <div class="cta-row center">
+        <a class="btn light" href="mailto:sevenclick2026@gmail.com?subject=Seven%20Click">✉️ sevenclick2026@gmail.com</a>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Seven Click — <a href="privacy.html">سياسة الخصوصية / Privacy Policy</a> · <a href="terms.html">شروط الاستخدام / Terms</a></div></footer>
+<a class="wa-float wa-link" data-msg="السلام عليكم، عاوز أعرف تفاصيل برنامج Seven Click" href="#" hidden aria-label="واتساب">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.3z"/></svg>
+</a>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand small"><span class="logo">7</span><span>Seven Click</span></div>
+    <div>© 2026 Seven Click — <a href="privacy.html">سياسة الخصوصية / Privacy Policy</a> · <a href="terms.html">شروط الاستخدام / Terms</a></div>
+  </div>
+</footer>
+
+<script>
+// الخلفية المتحركة: أشكال هندسية + قلم + آلة حاسبة + أرقام ورموز محاسبية (بلون الثيم)
+(function () {
+  var S = 'viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  var shapes = [
+    '<svg ' + S + '><rect x="14" y="6" width="36" height="52" rx="5"/><rect x="20" y="12" width="24" height="10" rx="2"/><circle cx="23" cy="31" r="2"/><circle cx="32" cy="31" r="2"/><circle cx="41" cy="31" r="2"/><circle cx="23" cy="40" r="2"/><circle cx="32" cy="40" r="2"/><circle cx="41" cy="40" r="2"/><circle cx="23" cy="49" r="2"/><circle cx="32" cy="49" r="2"/><path d="M41 47v4"/></svg>',   // آلة حاسبة
+    '<svg ' + S + '><path d="M44 8l12 12L22 54H10V42z"/><path d="M38 14l12 12"/><path d="M10 54l8-2"/></svg>',   // قلم
+    '<svg ' + S + '><circle cx="32" cy="32" r="22"/></svg>',
+    '<svg ' + S + '><path d="M32 8l26 46H6z"/></svg>',
+    '<svg ' + S + '><rect x="10" y="10" width="44" height="44" rx="6"/></svg>',
+    '<svg ' + S + '><path d="M32 6l22 13v26L32 58 10 45V19z"/></svg>',
+    '<svg ' + S + '><path d="M8 52l14-16 10 8 22-26"/><path d="M42 18h12v12"/></svg>',   // رسم بياني طالع
+    '<svg ' + S + '><rect x="10" y="8" width="44" height="48" rx="4"/><path d="M18 20h28M18 30h28M18 40h16"/></svg>'      // دفتر / فاتورة
+  ];
+  var texts = ["%", "+", "=", "∑", "÷", "×", "123", "1,250", "0.00", "٪", "٧", "٣٠٠"];
+  // أشكال التحميل (لقسم النسخ وقسم التحميل)
+  var dl = [
+    '<svg ' + S + '><path d="M32 8v32"/><path d="M20 28l12 12 12-12"/><path d="M10 44v8a4 4 0 0 0 4 4h36a4 4 0 0 0 4-4v-8"/></svg>',                                 // تحميل
+    '<svg ' + S + '><path d="M20 46h-4a10 10 0 0 1-1-20 14 14 0 0 1 27-4 11 11 0 0 1 6 21h-4"/><path d="M32 30v24"/><path d="M24 46l8 8 8-8"/></svg>',               // سحابة تحميل
+    '<svg ' + S + '><path d="M20 46h-4a10 10 0 0 1-1-20 14 14 0 0 1 27-4 11 11 0 0 1 6 21h-4"/><path d="M32 54V30"/><path d="M24 38l8-8 8 8"/></svg>',               // سحابة رفع
+    '<svg ' + S + '><circle cx="32" cy="32" r="24"/><path d="M32 18v24"/><path d="M22 34l10 10 10-10"/></svg>',                                                     // دايرة تحميل
+    '<svg ' + S + '><rect x="8" y="12" width="48" height="34" rx="4"/><path d="M24 54h16M32 46v8"/><path d="M32 18v18M25 29l7 7 7-7"/></svg>',                         // شاشة كمبيوتر بتحمّل
+    '<svg ' + S + '><path d="M16 6h22l12 12v40H16z"/><path d="M38 6v12h12"/><path d="M33 26v20M26 39l7 7 7-7"/></svg>'                                                // ملف بيتحمّل
+  ];
+  function fill(box, n, sides, set) {
+    if (!box) return;
+    for (var i = 0; i < n; i++) {
+      var el = document.createElement("span"), size;
+      if (i % 3 === 2) { el.textContent = texts[Math.floor(Math.random() * texts.length)]; size = 28 + Math.random() * 40; el.style.fontSize = size + "px"; }
+      else {
+        var pool = set === "download" && i % 3 === 0 ? dl : shapes;   // تلت الأشكال تحميل، والباقي أشكال هندسية وأرقام
+        el.innerHTML = pool[Math.floor(Math.random() * pool.length)]; size = 40 + Math.random() * 70; el.style.width = el.style.height = size + "px";
+      }
+      // sides: أغلب الأشكال على الجنبين (يمين وشمال الكلام) وشوية في النص
+      var x = sides && i % 5 !== 0 ? (i % 2 ? Math.random() * 14 : 86 + Math.random() * 12) : Math.random() * 96;
+      el.style.left = x + "%";
+      el.style.top = (Math.random() * 94) + "%";
+      el.style.setProperty("--d", (16 + Math.random() * 20) + "s");
+      el.style.setProperty("--delay", (-Math.random() * 20) + "s");
+      el.style.setProperty("--x", (Math.random() * 80 - 40) + "px");
+      el.style.setProperty("--y", (Math.random() * 80 - 40) + "px");
+      el.style.setProperty("--r", (Math.random() * 60 - 30) + "deg");
+      box.appendChild(el);
+    }
+  }
+  var small = window.innerWidth < 600;
+  fill(document.querySelector(".bg-anim:not(.hero-anim)"), small ? 12 : 36, !small);
+  fill(document.querySelector(".hero-anim"), small ? 7 : 16, false);
+  document.querySelectorAll(".sec-anim").forEach(function (b) { fill(b, small ? 8 : 18, !small, b.getAttribute("data-set")); });
+})();
+
+// اختيار الألوان: بيتحفظ في المتصفح بتاع الزائر
+(function () {
+  var html = document.documentElement, btns = document.querySelectorAll(".themes button");
+  function mark() { btns.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === html.getAttribute("data-theme")); }); }
+  var pick = document.querySelector(".theme-pick"), pal = pick.querySelector(".pal-btn");
+  function open(v) { pick.classList.toggle("open", v); pal.setAttribute("aria-expanded", v); }
+  pal.addEventListener("click", function (e) { e.stopPropagation(); open(!pick.classList.contains("open")); });
+  document.addEventListener("click", function (e) { if (!pick.contains(e.target)) open(false); });
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-t");
+      html.setAttribute("data-theme", t);
+      try { localStorage.setItem("sc-theme", t); } catch (e) {}
+      mark(); open(false);
+    });
+  });
+  mark();
+})();
+
+// كروت الدعم: رقم كل قسم ← واتساب + اتصال (الكارت بيستخبى لو رقمه فاضي)
+(function () {
+  document.querySelectorAll(".sup").forEach(function (c) {
+    var raw = window[c.getAttribute("data-num")] || "", n = raw.replace(/\D/g, "");
+    if (!n) { c.hidden = true; return; }
+    if (n.indexOf("0") === 0) n = "20" + n.slice(1);   // 010xxxxxxxx → 2010xxxxxxxx
+    var local = n.indexOf("20") === 0 ? "0" + n.slice(2) : n;   // 2010xxxxxxxx → 010xxxxxxxx
+    c.querySelector(".num").textContent = local.replace(/^(\d{3})(\d{4})(\d+)$/, "$1 $2 $3");
+    var wa = c.querySelector(".sup-wa");
+    wa.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(wa.getAttribute("data-msg"));
+    wa.target = "_blank"; wa.rel = "noopener";
+    c.querySelector(".sup-call").href = "tel:+" + n;
+  });
+})();
+
+// أزرار الواتساب: لو الرقم متكتب فوق بتفتح المحادثة، ولو فاضي بتودّي على جزء «تواصل»
+(function () {
+  var n = (window.SC_WHATSAPP || "").replace(/\D/g, "");
+  if (n.indexOf("0") === 0) n = "20" + n.slice(1);
+  document.querySelectorAll(".wa-link").forEach(function (a) {
+    if (n) {
+      var msg = a.getAttribute("data-msg") || "السلام عليكم، عاوز نسخة تجريبية من برنامج Seven Click";
+      a.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(msg);
+      a.target = "_blank"; a.rel = "noopener";
+      a.hidden = false;
+    } else if (a.hidden === false && !a.classList.contains("wa")) {
+      a.href = "#contact";
+    }
+  });
+})();
+</script>
 </body>
 </html>
